@@ -1,7 +1,7 @@
 {
   "format": "one-question-zen-backup",
   "version": "2.21.3",
-  "exportedAt": "2026-11-19T07:34:40Z",
+  "exportedAt": "2026-11-23T22:46:42Z",
   "data": {
     "questions": [
       [
@@ -473,12 +473,6 @@
       {
         "start": 240,
         "end": 360,
-        "label": "start up routine",
-        "color": "#7c829c"
-      },
-      {
-        "start": 240,
-        "end": 360,
         "label": "work or game",
         "color": "#9c8d7c"
       }
@@ -802,6 +796,18 @@
         "text": "making you stressed out makes you get used to it(?)",
         "author": "kyouta",
         "created": 1795051278626
+      },
+      {
+        "id": "7v0bokm5",
+        "text": "minta perspektif(pov) orang mengenai skripsi/apapun untuk membuka pikiran pandangan dan untuk menemukan masalah yang memunculkan tujuan (Pubg flash mobile)",
+        "author": "haris",
+        "created": 1795190581312
+      },
+      {
+        "id": "v2d697iu",
+        "text": "embrace the confusion, fluency grows not from perfection, but from daring to engage with the messy reality with learning language",
+        "author": "gemini",
+        "created": 1795228172278
       }
     ],
     "deadlines": [

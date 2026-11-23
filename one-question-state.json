@@ -509,14 +509,8 @@
       }
     },
     "oneQuestionSchedule": {
-      "updatedAt": 1794983189743,
+      "updatedAt": 1795365785832,
       "value": [
-        {
-          "start": 240,
-          "end": 360,
-          "label": "start up routine",
-          "color": "#7c829c"
-        },
         {
           "start": 240,
           "end": 360,
@@ -811,7 +805,7 @@
       }
     },
     "oneQuestionQuotes": {
-      "updatedAt": 1795051278648,
+      "updatedAt": 1795228172540,
       "value": [
         {
           "id": "793d7d20-9493-43f6-9f7f-64f71142260e",
@@ -860,6 +854,18 @@
           "text": "making you stressed out makes you get used to it(?)",
           "author": "kyouta",
           "created": 1795051278626
+        },
+        {
+          "id": "7v0bokm5",
+          "text": "minta perspektif(pov) orang mengenai skripsi/apapun untuk membuka pikiran pandangan dan untuk menemukan masalah yang memunculkan tujuan (Pubg flash mobile)",
+          "author": "haris",
+          "created": 1795190581312
+        },
+        {
+          "id": "v2d697iu",
+          "text": "embrace the confusion, fluency grows not from perfection, but from daring to engage with the messy reality with learning language",
+          "author": "gemini",
+          "created": 1795228172278
         }
       ]
     },
@@ -1003,13 +1009,13 @@
       ]
     },
     "oneQuestionSholat": {
-      "updatedAt": 1795040237923,
+      "updatedAt": 1795474001884,
       "value": {
         "lat": -6.2088,
         "lon": 106.8456,
         "city": "jakarta (default)",
         "mode": "auto",
-        "date": "2026-11-19",
+        "date": "2026-11-24",
         "times": {
           "subuh": [
             4,
@@ -1021,19 +1027,19 @@
           ],
           "dzuhur": [
             11,
-            38
+            39
           ],
           "ashar": [
             15,
-            1
+            4
           ],
           "maghrib": [
             17,
-            50
+            52
           ],
           "isya": [
             19,
-            4
+            7
           ]
         },
         "bounds": {
@@ -1043,19 +1049,19 @@
           ],
           "terbit": [
             11,
-            38
+            39
           ],
           "dzuhur": [
             15,
-            1
+            4
           ],
           "ashar": [
             17,
-            50
+            52
           ],
           "maghrib": [
             19,
-            4
+            7
           ],
           "isya": [
             23,
@@ -1144,5 +1150,5 @@
       ]
     }
   },
-  "updatedAt": 1795051806517
+  "updatedAt": 1795474002027
 }
