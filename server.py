@@ -100,10 +100,13 @@ def schedule_is_downgrade(new, old):
     Junk signature seen in the wild: an empty list, or a handful of generic
     blocks (bangun/tidur/keyboard-mash) clobbering a 8+ block routine."""
     GENERIC_LABELS = {"", "tidur", "bangun", "bangun subuh", "hdheisn"}
-    if not isinstance(new, list) or not new:
-        return True
+    # protection only applies to a rich stored schedule; a small one (incl. the
+    # last remaining block) must stay deletable — check this BEFORE the empty-new
+    # test or clearing/deleting blocks is silently dropped forever
     if not isinstance(old, list) or len(old) < 8:
         return False  # nothing meaningful to protect yet
+    if not isinstance(new, list) or not new:
+        return True
     labels = []
     for x in new:
         if not isinstance(x, dict):
