@@ -2463,10 +2463,14 @@ async function dqAsk(q){
         const ep=isMedia?"/relay/sticker":"/relay/media";
         // meme: caption format "teks atas | teks bawah" → burned into sticker
         let upper="",lower="";
-        if(isMedia&&q&&q.includes("|")){
-          const parts=q.split("|");
-          upper=parts[0].trim();lower=(parts[1]||"").trim();
-          memeMode=true;
+        if(isMedia&&q&&q.trim()){
+          if(q.includes("|")){
+            const parts=q.split("|");
+            upper=parts[0].trim();lower=(parts[1]||"").trim();
+          }else{
+            upper=q.trim();
+          }
+          if(upper||lower)memeMode=true;
         }
         const body=isMedia?{data:b64,ext,upper,lower}:{data:b64,ext};
         const rr=await fetch(apiURL(ep),{method:"POST",
