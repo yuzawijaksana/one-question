@@ -650,10 +650,19 @@ class Handler(SimpleHTTPRequestHandler):
                 src = Path("/tmp") / ("relay-src-" + str(int(time.time() * 1000)) + "." + ext)
                 src.write_bytes(base64.b64decode(data_b64))
                 out = Path("/tmp") / ("relay-sticker-" + str(int(time.time() * 1000)) + ".webp")
+                upper = str(payload.get("upper", "")).strip()
+                lower = str(payload.get("lower", "")).strip()
                 is_video = ext in ("mp4", "mov", "avi", "webm", "mkv", "3gp")
                 vf = "scale=512:512:force_original_aspect_ratio=decrease,pad=512:512:(ow-iw)/2:(oh-ih)/2"
                 if is_video:
                     vf += ",fps=12"
+                font = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+                if upper:
+                    safe = upper.replace("'", "\\'").replace(":", "\\:")
+                    vf += f",drawtext=text='{safe}':fontsize=44:fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=8:x=(w-text_w)/2:y=16:fontfile={font}"
+                if lower:
+                    safe = lower.replace("'", "\\'").replace(":", "\\:")
+                    vf += f",drawtext=text='{safe}':fontsize=44:fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=8:x=(w-text_w)/2:y=h-text_h-16:fontfile={font}"
                 cmd = ["ffmpeg", "-y", "-i", str(src), "-vf", vf, "-an", "-c:v", "libwebp",
                        "-quality", "60", "-compression", "5", "-loop", "0", str(out)]
                 if not is_video:

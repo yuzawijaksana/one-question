@@ -2448,6 +2448,7 @@ async function dqAsk(q){
   if(!q)return;
   // INSTINCT relay: kirim langsung via bridge, tanpa AI, tanpa antrian/thinking
   if(dqTargetMode==="instinct"){
+    let memeMode=false;
     // kirim file (kalau ada): gambar/video jadi STIKER WA via /api/relay/sticker
     for(const f of dqFiles){
       if(!f.fileObj)continue;
@@ -2460,7 +2461,14 @@ async function dqAsk(q){
         const ext=(f.name.split(".").pop()||"jpg").toLowerCase();
         const isMedia=/^(jpg|jpeg|png|webp|gif|mp4|mov|avi|webm|mkv|3gp)$/.test(ext);
         const ep=isMedia?"/relay/sticker":"/relay/media";
-        const body=isMedia?{data:b64,ext}:{data:b64,ext};
+        // meme: caption format "teks atas | teks bawah" → burned into sticker
+        let upper="",lower="";
+        if(isMedia&&q&&q.includes("|")){
+          const parts=q.split("|");
+          upper=parts[0].trim();lower=(parts[1]||"").trim();
+          memeMode=true;
+        }
+        const body=isMedia?{data:b64,ext,upper,lower}:{data:b64,ext};
         const rr=await fetch(apiURL(ep),{method:"POST",
           headers:{"Content-Type":"application/json"},
           body:JSON.stringify(body)});
@@ -2470,8 +2478,8 @@ async function dqAsk(q){
       }catch(e){dqPush("bot","✕ gagal kirim "+f.name);}
     }
     dqFiles=[];renderFileChips();
-    // jika tidak ada teks, selesai setelah file
-    if(!q){document.getElementById("dqSend").disabled=false;dqBusy=false;return;}
+    // jika tidak ada teks ATAU teks dipakai sebagai meme caption, selesai setelah file
+    if(!q||memeMode){document.getElementById("dqSend").disabled=false;dqBusy=false;return;}
     const ub=dqPush("you",q);dqSave("you",q,{relay:"sent",target:"instinct",tag:"⚡ relay · ✓✓ terkirim · "+q.length+" char"});
     // "instinct is typing" indicator — diganti beneran pas balesan masuk via inbox poller
     const th=dqPush("bot think","");
