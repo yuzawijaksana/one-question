@@ -2448,7 +2448,7 @@ async function dqAsk(q){
   if(!q)return;
   // INSTINCT relay: kirim langsung via bridge, tanpa AI, tanpa antrian/thinking
   if(dqTargetMode==="instinct"){
-    // kirim file gambar dulu (kalau ada) via /api/relay/media
+    // kirim file (kalau ada): gambar/video jadi STIKER WA via /api/relay/sticker
     for(const f of dqFiles){
       if(!f.fileObj)continue;
       try{
@@ -2458,11 +2458,14 @@ async function dqAsk(q){
           rd.readAsDataURL(f.fileObj);
         });
         const ext=(f.name.split(".").pop()||"jpg").toLowerCase();
-        const rr=await fetch(apiURL("/relay/media"),{method:"POST",
+        const isMedia=/^(jpg|jpeg|png|webp|gif|mp4|mov|avi|webm|mkv|3gp)$/.test(ext);
+        const ep=isMedia?"/relay/sticker":"/relay/media";
+        const body=isMedia?{data:b64,ext}:{data:b64,ext};
+        const rr=await fetch(apiURL(ep),{method:"POST",
           headers:{"Content-Type":"application/json"},
-          body:JSON.stringify({data:b64,ext})});
+          body:JSON.stringify(body)});
         const dd=await rr.json();
-        if(dd.ok){const ub2=dqPush("you","🖼 "+f.name);ub2.append(Object.assign(document.createElement("span"),{className:"dq-check",textContent:" ✓✓"}));dqSave("you","🖼 "+f.name);}
+        if(dd.ok){const ub2=dqPush("you",isMedia?"🎫 sticker terkirim":"🖼 "+f.name);ub2.append(Object.assign(document.createElement("span"),{className:"dq-check",textContent:" ✓✓"}));dqSave("you",isMedia?"🎫 sticker terkirim":"🖼 "+f.name);}
         else dqPush("bot","✕ gagal kirim "+f.name+": "+(dd.error||"?"));
       }catch(e){dqPush("bot","✕ gagal kirim "+f.name);}
     }

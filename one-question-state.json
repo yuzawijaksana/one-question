@@ -509,15 +509,8 @@
       }
     },
     "oneQuestionSchedule": {
-      "updatedAt": 1795365785832,
-      "value": [
-        {
-          "start": 240,
-          "end": 360,
-          "label": "work or game",
-          "color": "#9c8d7c"
-        }
-      ]
+      "updatedAt": 1795654757275,
+      "value": []
     },
     "oneQuestionStickies": {
       "updatedAt": 1794907623790,
@@ -1009,13 +1002,13 @@
       ]
     },
     "oneQuestionSholat": {
-      "updatedAt": 1795474001884,
+      "updatedAt": 1795718918590,
       "value": {
         "lat": -6.2088,
         "lon": 106.8456,
         "city": "jakarta (default)",
         "mode": "auto",
-        "date": "2026-11-24",
+        "date": "2026-11-27",
         "times": {
           "subuh": [
             4,
@@ -1023,45 +1016,45 @@
           ],
           "terbit": [
             5,
-            26
+            27
           ],
           "dzuhur": [
             11,
-            39
+            40
           ],
           "ashar": [
             15,
-            4
+            5
           ],
           "maghrib": [
             17,
-            52
+            53
           ],
           "isya": [
             19,
-            7
+            8
           ]
         },
         "bounds": {
           "subuh": [
             5,
-            26
+            27
           ],
           "terbit": [
             11,
-            39
+            40
           ],
           "dzuhur": [
             15,
-            4
+            5
           ],
           "ashar": [
             17,
-            52
+            53
           ],
           "maghrib": [
             19,
-            7
+            8
           ],
           "isya": [
             23,
@@ -1150,5 +1143,5 @@
       ]
     }
   },
-  "updatedAt": 1795474002027
+  "updatedAt": 1795718918766
 }

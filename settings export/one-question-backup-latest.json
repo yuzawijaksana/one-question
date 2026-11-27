@@ -1,7 +1,7 @@
 {
   "format": "one-question-zen-backup",
   "version": "2.21.3",
-  "exportedAt": "2026-11-23T22:46:42Z",
+  "exportedAt": "2026-11-27T04:53:40Z",
   "data": {
     "questions": [
       [
@@ -469,14 +469,7 @@
     ],
     "todos": [],
     "note": "sse-probe-1794587513832",
-    "schedule": [
-      {
-        "start": 240,
-        "end": 360,
-        "label": "work or game",
-        "color": "#9c8d7c"
-      }
-    ],
+    "schedule": [],
     "stickies": [
       {
         "id": "9573ce75-e5f7-4256-88bf-63dd5183bea1",
