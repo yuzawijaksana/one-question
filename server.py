@@ -659,10 +659,10 @@ class Handler(SimpleHTTPRequestHandler):
                 font = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
                 if upper:
                     safe = upper.replace("'", "\\'").replace(":", "\\:")
-                    vf += f",drawtext=text='{safe}':fontsize=44:fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=8:x=(w-text_w)/2:y=16:fontfile={font}"
+                    vf += f",drawtext=text='{safe}':fontsize=48:fontcolor=white:borderw=4:bordercolor=black:x=(w-text_w)/2:y=16:fontfile={font}"
                 if lower:
                     safe = lower.replace("'", "\\'").replace(":", "\\:")
-                    vf += f",drawtext=text='{safe}':fontsize=44:fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=8:x=(w-text_w)/2:y=h-text_h-16:fontfile={font}"
+                    vf += f",drawtext=text='{safe}':fontsize=48:fontcolor=white:borderw=4:bordercolor=black:x=(w-text_w)/2:y=h-text_h-16:fontfile={font}"
                 cmd = ["ffmpeg", "-y", "-i", str(src), "-vf", vf, "-an", "-c:v", "libwebp",
                        "-quality", "60", "-compression", "5", "-loop", "0", str(out)]
                 if not is_video:
