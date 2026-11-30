@@ -355,7 +355,7 @@ img{display:block;}
 #v-defwall .tt{min-width:0;overflow:hidden;}
 #v-defwall .t-title{font-size:clamp(20px,6vw,42px);word-break:break-word;}
 #defWallArea{position:relative;flex:1;overflow:hidden;}
-.defCard{position:absolute;min-width:96px;max-width:170px;background:color-mix(in srgb,var(--accent) 12%,var(--bg));border:1px solid var(--line);padding:10px 11px 9px;cursor:pointer;user-select:none;transition:transform .18s,box-shadow .18s;box-shadow:2px 4px 10px rgba(0,0,0,.18);}
+.defCard{position:absolute;touch-action:none;min-width:96px;max-width:170px;background:color-mix(in srgb,var(--accent) 12%,var(--bg));border:1px solid var(--line);padding:10px 11px 9px;cursor:pointer;user-select:none;transition:transform .18s,box-shadow .18s;box-shadow:2px 4px 10px rgba(0,0,0,.18);}
 .defCard:hover{transform:scale(1.06) rotate(var(--rot)) !important;z-index:5;}
 .defCard .defTerm{font-weight:700;font-size:13px;letter-spacing:.3px;}
 .defCard .defCat{font-size:10px;opacity:.55;margin-top:6px;text-transform:uppercase;letter-spacing:1px;}
@@ -892,7 +892,7 @@ input[type=range]::-webkit-slider-thumb{
 <script>
 "use strict";
 
-const APP_VER="0.191";
+const APP_VER="0.192";
 /* ═══════════════ owl web — one file, no build step ═══════════════
    reads/writes the same /api/state as the phone widget + old web app */
 
@@ -1249,8 +1249,9 @@ function renderDefWall(){
     const cols=W<480?2:3;
     const rows=Math.ceil(list.length/cols);
     const cw=W/cols, ch=H/rows;
-    const x=Math.min(W-180,Math.max(4,i%cols*cw+(h%40)+4));
-    const y=Math.min(H-110,Math.max(4,Math.floor(i/cols)*ch+((h>>3)%30)+4));
+    let x=Math.min(W-180,Math.max(4,i%cols*cw+(h%40)+4));
+    let y=Math.min(H-110,Math.max(4,Math.floor(i/cols)*ch+((h>>3)%30)+4));
+    if(typeof d.x==="number"&&typeof d.y==="number"){x=d.x;y=d.y;}
     const rot=((h>>5)%9-4);
     return `<div class="defCard" data-id="${d.id}" style="left:${x}px;top:${y}px;--rot:${rot}deg;transform:rotate(${rot}deg);">
       <span class="defDel" data-del="${d.id}">✕</span>
@@ -1259,13 +1260,45 @@ function renderDefWall(){
       <div class="defCat">#${esc(d.cat||"general")}</div>
     </div>`;}).join("");
 }
+/* drag cards (pointer events: mouse + touch) — save position per card */
+(function(){
+  let drag=null;
+  const area=$("defWallArea");
+  area.addEventListener("pointerdown",e=>{
+    const card=e.target.closest(".defCard");
+    if(!card||e.target.closest("[data-del]"))return;
+    drag={card,dx:e.clientX-card.offsetLeft,dy:e.clientY-card.offsetTop,moved:false,sx:e.clientX,sy:e.clientY};
+    card.setPointerCapture(e.pointerId);
+  });
+  area.addEventListener("pointermove",e=>{
+    if(!drag)return;
+    if(Math.abs(e.clientX-drag.sx)+Math.abs(e.clientY-drag.sy)>6)drag.moved=true;
+    if(!drag.moved)return;
+    const area2=$("defWallArea");
+    const maxX=area2.clientWidth-80,maxY=area2.clientHeight-60;
+    drag.card.style.left=Math.max(2,Math.min(e.clientX-drag.dx,maxX))+"px";
+    drag.card.style.top=Math.max(2,Math.min(e.clientY-drag.dy,maxY))+"px";
+    e.preventDefault();
+  });
+  area.addEventListener("pointerup",e=>{
+    if(!drag)return;
+    if(drag.moved){
+      const id=drag.card.dataset.id;
+      const list=defs();const d=list.find(x=>x.id===id);
+      if(d){d.x=parseInt(drag.card.style.left);d.y=parseInt(drag.card.style.top);set("oneQuestionDefinitions",list);}
+      drag.card.style.transform="rotate(0deg)";
+    }else{
+      drag.card.classList.toggle("open");
+    }
+    drag=null;
+  });
+})();
+
 $("defWallArea").addEventListener("click",e=>{
   const del=e.target.closest("[data-del]");
   if(del){e.stopPropagation();
     confirmDel("this definition",()=>{set("oneQuestionDefinitions",defs().filter(x=>x.id!==del.dataset.del));renderDefWall();});
     return;}
-  const card=e.target.closest(".defCard");
-  if(card)card.classList.toggle("open");
 });
 $("defAdd").onclick=()=>modal(`<h3>+ add definition</h3>
   <input id="mDfT" placeholder="term (the word on the card)">
