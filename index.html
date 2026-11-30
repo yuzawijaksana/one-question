@@ -350,7 +350,10 @@ img{display:block;}
 /* ── definition wall (remember-wall visual) ── */
 #v-defwall{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;flex-direction:column;padding:18px;overflow:hidden;}
 #v-defwall.on{display:flex;}
-#v-defwall .back-bottom,#v-defwall #defAdd{display:inline-flex;}
+#v-defwall .back-bottom,#v-defwall #defAdd{display:inline-flex;flex-direction:row;align-items:center;gap:7px;flex-shrink:0;white-space:nowrap;}
+#v-defwall .top{flex-wrap:nowrap;overflow:visible;}
+#v-defwall .tt{min-width:0;overflow:hidden;}
+#v-defwall .t-title{font-size:clamp(20px,6vw,42px);word-break:break-word;}
 #defWallArea{position:relative;flex:1;overflow:hidden;}
 .defCard{position:absolute;min-width:130px;max-width:210px;background:color-mix(in srgb,var(--accent) 12%,var(--bg));border:1px solid var(--line);padding:14px 15px 12px;cursor:pointer;user-select:none;transition:transform .18s,box-shadow .18s;box-shadow:2px 4px 10px rgba(0,0,0,.18);}
 .defCard:hover{transform:scale(1.06) rotate(var(--rot)) !important;z-index:5;}
@@ -892,7 +895,7 @@ input[type=range]::-webkit-slider-thumb{
 <script>
 "use strict";
 
-const APP_VER="0.186";
+const APP_VER="0.187";
 /* ═══════════════ owl web — one file, no build step ═══════════════
    reads/writes the same /api/state as the phone widget + old web app */
 
