@@ -41,6 +41,7 @@ STATE_KEYS = {
     "oneQuestionJournal",
     "oneQuestionSholat",
     "oneQuestionHermes",
+    "oneQuestionDefinitions",
 }
 
 
