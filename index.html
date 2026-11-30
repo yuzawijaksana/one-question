@@ -576,6 +576,21 @@ input[type=range]::-webkit-slider-thumb{
   .pc-two > .pc-list{flex:1;min-width:0;max-height:calc(100vh - 220px);overflow-y:auto;scrollbar-width:none;}
   .pc-list::-webkit-scrollbar{display:none;}
   /* quotes & remember: centered like owl */
+  /* ── definition wall (remember-wall visual) ── */
+  #v-defwall{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;flex-direction:column;padding:18px;overflow:hidden;}
+  #v-defwall.on{display:flex;}
+  #defWallArea{position:relative;flex:1;overflow:hidden;}
+  .defCard{position:absolute;min-width:130px;max-width:210px;background:color-mix(in srgb,var(--accent) 12%,var(--bg));border:1px solid var(--line);padding:14px 15px 12px;cursor:pointer;user-select:none;transition:transform .18s,box-shadow .18s;box-shadow:2px 4px 10px rgba(0,0,0,.18);}
+  .defCard:hover{transform:scale(1.06) rotate(var(--rot)) !important;z-index:5;}
+  .defCard .defTerm{font-weight:700;font-size:15px;letter-spacing:.3px;}
+  .defCard .defCat{font-size:10px;opacity:.55;margin-top:6px;text-transform:uppercase;letter-spacing:1px;}
+  .defCard .defDesc{display:none;margin-top:10px;font-size:13px;font-weight:300;line-height:1.55;border-top:1px dashed var(--line);padding-top:9px;}
+  .defCard.open .defDesc{display:block;}
+  .defCard.open{z-index:6;transform:scale(1.08) rotate(0deg) !important;box-shadow:4px 10px 24px rgba(0,0,0,.28);}
+  .defCard .defDel{position:absolute;top:4px;right:6px;opacity:0;font-size:12px;cursor:pointer;}
+  .defCard:hover .defDel{opacity:.6;}
+  #defPin{position:fixed;right:18px;bottom:74px;z-index:55;width:46px;height:46px;border-radius:50%;background:color-mix(in srgb,var(--accent) 15%,var(--bg));border:1px solid var(--line);cursor:pointer;font-size:20px;display:none;align-items:center;justify-content:center;}
+  body.menu-on #defPin{display:flex;}
   #v-quotes .top,#v-stickies .top{justify-content:center;}
   #v-quotes .top .tt,#v-stickies .top .tt{text-align:center;}
   #v-quotes .card,#v-stickies .card{max-width:640px;margin:0 auto;}
@@ -647,7 +662,18 @@ input[type=range]::-webkit-slider-thumb{
   </div>
 
   <!-- ═══════ REMEMBER (stickies) ═══════ -->
-  <div class="view" id="v-stickies">
+  <div id="defPin" title="definition wall">📖</div>
+<div id="v-defwall">
+  <div class="top" style="justify-content:space-between;">
+    <button class="back-bottom" data-go="menu"><span class="keycap">esc</span>back</button>
+    <div class="tt"><div class="t-title">definition wall</div><div class="t-label" id="defCount"></div></div>
+    <button class="back-bottom" id="defAdd" style="visibility:visible;">+ add</button>
+  </div>
+  <div id="defWallArea"></div>
+  <div class="t-label" style="text-align:center;opacity:.5;padding:8px 0;">tap a card to reveal its definition</div>
+</div>
+
+<div class="view" id="v-stickies">
     <div class="top">
       <button class="back-bottom" data-go="menu"><span class="keycap">esc</span>back</button>
       <div class="tt"><div class="t-title">remember wall</div><div class="t-label" id="stCount"></div></div></div>
@@ -864,7 +890,7 @@ input[type=range]::-webkit-slider-thumb{
 <script>
 "use strict";
 
-const APP_VER="0.183";
+const APP_VER="0.184";
 /* ═══════════════ owl web — one file, no build step ═══════════════
    reads/writes the same /api/state as the phone widget + old web app */
 
@@ -948,7 +974,7 @@ const uid=()=>Math.random().toString(36).slice(2,10);
 
 /* ── navigation ── */
 let cur="menu";
-const VIEWS=["menu","quotes","stickies","sched","deadlines","journal","guide","settings","dlview","jrview","gview"];
+const VIEWS=["menu","quotes","stickies","sched","deadlines","journal","guide","settings","dlview","jrview","gview","defwall"];
 function go(v,fromPop){
   if(v===cur&&v!=="menu")return;
   document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));
@@ -1027,6 +1053,7 @@ function secTitle(id,def){
 const SECTIONS=[
   ["quotes","quotes",()=>get("oneQuestionQuotes").length],
   ["stickies","remember",()=>get("oneQuestionStickies").length],
+  ["defwall","definitions",()=>get("oneQuestionDefinitions").length],
   ["sched","day circle",()=>get("oneQuestionSchedule").length],
   ["deadlines","deadlines",()=>get("oneQuestionDeadlines").filter(d=>!d.done).length+" open"],
   ["journal","journal",()=>(get("oneQuestionBook").chapters||[]).length],
@@ -1202,6 +1229,52 @@ $("stAdd").onclick=()=>modal(`<h3>+ add sticky</h3>
     s.push({id:uid(),text:t,cat:$("mC").value.trim()||"general",done:false,created:Date.now()});
     set("oneQuestionStickies",s);closeModal();toast("added");
   };});
+
+/* ═══════ DEFINITION WALL ═══════ */
+/* remember-wall visual: scattered tilted term cards; tap → description reveals */
+function defs(){return get("oneQuestionDefinitions");}
+function renderDefWall(){
+  const area=$("defWallArea");if(!area)return;
+  const list=defs();
+  $("defCount").textContent=list.length+" terms";
+  if(!list.length){area.innerHTML='<div style="opacity:.5;text-align:center;margin-top:40px;">empty — tap + add to pin your first definition</div>';return;}
+  // deterministic scatter from id hash (stable across renders)
+  const W=area.clientWidth||window.innerWidth-36, H=area.clientHeight||window.innerHeight-140;
+  area.innerHTML=list.map((d,i)=>{
+    const h=[...d.id].reduce((a,c)=>a+c.charCodeAt(0),0);
+    const x=8+(h%Math.max(1,W-240)), y=10+((h>>3)%Math.max(1,H-150));
+    const rot=((h>>5)%9-4);
+    const hue=(h%6);
+    return `<div class="defCard" data-id="${d.id}" style="left:${x}px;top:${y}px;--rot:${rot}deg;transform:rotate(${rot}deg);">
+      <span class="defDel" data-del="${d.id}">✕</span>
+      <div class="defTerm">${esc(d.term)}</div>
+      <div class="defDesc">${esc(d.desc)}</div>
+      <div class="defCat">#${esc(d.cat||"general")}</div>
+    </div>`;}).join("");
+}
+$("defWallArea").addEventListener("click",e=>{
+  const del=e.target.closest("[data-del]");
+  if(del){e.stopPropagation();
+    confirmDel("this definition",()=>{set("oneQuestionDefinitions",defs().filter(x=>x.id!==del.dataset.del));renderDefWall();});
+    return;}
+  const card=e.target.closest(".defCard");
+  if(card)card.classList.toggle("open");
+});
+$("defAdd").onclick=()=>modal(`<h3>+ add definition</h3>
+  <input id="mDfT" placeholder="term (the word on the card)">
+  <div style="height:10px"></div>
+  <textarea id="mDfD" rows="4" placeholder="definition (shows when tapped)"></textarea><div style="height:10px"></div>
+  <input id="mDfC" placeholder="category (general)" value="general">
+  <div class="modal-actions"><button data-close>cancel</button><button class="primary" id="mDfSave">pin it</button></div>`,
+  ()=>{$("mDfSave").onclick=()=>{
+    const t=$("mDfT").value.trim(),d=$("mDfD").value.trim();
+    if(!t||!d){toast("term & definition required");return;}
+    const list=defs();
+    list.push({id:uid(),term:t,desc:d,cat:$("mDfC").value.trim()||"general",created:Date.now()});
+    set("oneQuestionDefinitions",list);closeModal();toast("pinned");renderDefWall();
+  };});
+$("defPin").onclick=()=>go("defwall");
+window.addEventListener("resize",()=>{if(cur==="defwall")renderDefWall();});
 
 /* ═══════ DAY CIRCLE ═══════ */
 /* ── 24h dial: noon at top, midnight at bottom (owl port) ── */
