@@ -364,8 +364,6 @@ img{display:block;}
 .defCard.open{z-index:6;transform:scale(1.08) rotate(0deg) !important;box-shadow:4px 10px 24px rgba(0,0,0,.28);}
 .defCard .defDel{position:absolute;top:4px;right:6px;opacity:0;font-size:12px;cursor:pointer;}
 .defCard:hover .defDel{opacity:.6;}
-#defPin{position:fixed;right:18px;bottom:74px;z-index:55;width:46px;height:46px;border-radius:50%;background:color-mix(in srgb,var(--accent) 15%,var(--bg));border:1px solid var(--line);cursor:pointer;font-size:20px;display:none;align-items:center;justify-content:center;}
-#defPin{display:flex;}#v-defwall.on ~ #defPin,body:has(#v-defwall.on) #defPin{display:none;}
 
 /* ── settings: owl-phone-style grouped rows ── */
 .set-sec{
@@ -667,8 +665,7 @@ input[type=range]::-webkit-slider-thumb{
   </div>
 
   <!-- ═══════ REMEMBER (stickies) ═══════ -->
-  <div id="defPin" title="definition wall">📖</div>
-<div class="view" id="v-defwall">
+  <div class="view" id="v-defwall">
   <div class="top" style="justify-content:space-between;">
     <button class="back-bottom" data-go="menu"><span class="keycap">esc</span>back</button>
     <div class="tt"><div class="t-title">definition wall</div><div class="t-label" id="defCount"></div></div>
@@ -895,7 +892,7 @@ input[type=range]::-webkit-slider-thumb{
 <script>
 "use strict";
 
-const APP_VER="0.189";
+const APP_VER="0.190";
 /* ═══════════════ owl web — one file, no build step ═══════════════
    reads/writes the same /api/state as the phone widget + old web app */
 
@@ -1278,7 +1275,6 @@ $("defAdd").onclick=()=>modal(`<h3>+ add definition</h3>
     list.push({id:uid(),term:t,desc:d,cat:$("mDfC").value.trim()||"general",created:Date.now()});
     set("oneQuestionDefinitions",list);closeModal();toast("pinned");renderDefWall();
   };});
-$("defPin").onclick=()=>go("defwall");
 window.addEventListener("resize",()=>{if(cur==="defwall")renderDefWall();});
 
 /* ═══════ DAY CIRCLE ═══════ */
