@@ -347,6 +347,23 @@ img{display:block;}
 }
 .add-bottom:active{color:var(--fg);}
 .view.on .add-bottom{display:block;}
+/* ── definition wall (remember-wall visual) ── */
+#v-defwall{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;flex-direction:column;padding:18px;overflow:hidden;}
+#v-defwall.on{display:flex;}
+#v-defwall .back-bottom,#v-defwall #defAdd{display:inline-flex;}
+#defWallArea{position:relative;flex:1;overflow:hidden;}
+.defCard{position:absolute;min-width:130px;max-width:210px;background:color-mix(in srgb,var(--accent) 12%,var(--bg));border:1px solid var(--line);padding:14px 15px 12px;cursor:pointer;user-select:none;transition:transform .18s,box-shadow .18s;box-shadow:2px 4px 10px rgba(0,0,0,.18);}
+.defCard:hover{transform:scale(1.06) rotate(var(--rot)) !important;z-index:5;}
+.defCard .defTerm{font-weight:700;font-size:15px;letter-spacing:.3px;}
+.defCard .defCat{font-size:10px;opacity:.55;margin-top:6px;text-transform:uppercase;letter-spacing:1px;}
+.defCard .defDesc{display:none;margin-top:10px;font-size:13px;font-weight:300;line-height:1.55;border-top:1px dashed var(--line);padding-top:9px;}
+.defCard.open .defDesc{display:block;}
+.defCard.open{z-index:6;transform:scale(1.08) rotate(0deg) !important;box-shadow:4px 10px 24px rgba(0,0,0,.28);}
+.defCard .defDel{position:absolute;top:4px;right:6px;opacity:0;font-size:12px;cursor:pointer;}
+.defCard:hover .defDel{opacity:.6;}
+#defPin{position:fixed;right:18px;bottom:74px;z-index:55;width:46px;height:46px;border-radius:50%;background:color-mix(in srgb,var(--accent) 15%,var(--bg));border:1px solid var(--line);cursor:pointer;font-size:20px;display:none;align-items:center;justify-content:center;}
+#defPin{display:flex;}#v-defwall.on ~ #defPin,body:has(#v-defwall.on) #defPin{display:none;}
+
 /* ── settings: owl-phone-style grouped rows ── */
 .set-sec{
   font-size:11.5px;color:var(--accent);letter-spacing:.5px;
@@ -576,22 +593,6 @@ input[type=range]::-webkit-slider-thumb{
   .pc-two > .pc-list{flex:1;min-width:0;max-height:calc(100vh - 220px);overflow-y:auto;scrollbar-width:none;}
   .pc-list::-webkit-scrollbar{display:none;}
   /* quotes & remember: centered like owl */
-  /* ── definition wall (remember-wall visual) ── */
-  #v-defwall{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;flex-direction:column;padding:18px;overflow:hidden;}
-  #v-defwall.on{display:flex;}
-  #v-defwall .back-bottom,#v-defwall #defAdd{display:inline-flex;}
-  #defWallArea{position:relative;flex:1;overflow:hidden;}
-  .defCard{position:absolute;min-width:130px;max-width:210px;background:color-mix(in srgb,var(--accent) 12%,var(--bg));border:1px solid var(--line);padding:14px 15px 12px;cursor:pointer;user-select:none;transition:transform .18s,box-shadow .18s;box-shadow:2px 4px 10px rgba(0,0,0,.18);}
-  .defCard:hover{transform:scale(1.06) rotate(var(--rot)) !important;z-index:5;}
-  .defCard .defTerm{font-weight:700;font-size:15px;letter-spacing:.3px;}
-  .defCard .defCat{font-size:10px;opacity:.55;margin-top:6px;text-transform:uppercase;letter-spacing:1px;}
-  .defCard .defDesc{display:none;margin-top:10px;font-size:13px;font-weight:300;line-height:1.55;border-top:1px dashed var(--line);padding-top:9px;}
-  .defCard.open .defDesc{display:block;}
-  .defCard.open{z-index:6;transform:scale(1.08) rotate(0deg) !important;box-shadow:4px 10px 24px rgba(0,0,0,.28);}
-  .defCard .defDel{position:absolute;top:4px;right:6px;opacity:0;font-size:12px;cursor:pointer;}
-  .defCard:hover .defDel{opacity:.6;}
-  #defPin{position:fixed;right:18px;bottom:74px;z-index:55;width:46px;height:46px;border-radius:50%;background:color-mix(in srgb,var(--accent) 15%,var(--bg));border:1px solid var(--line);cursor:pointer;font-size:20px;display:none;align-items:center;justify-content:center;}
-  #defPin{display:flex;}#v-defwall.on ~ #defPin,body:has(#v-defwall.on) #defPin{display:none;}
   #v-quotes .top,#v-stickies .top{justify-content:center;}
   #v-quotes .top .tt,#v-stickies .top .tt{text-align:center;}
   #v-quotes .card,#v-stickies .card{max-width:640px;margin:0 auto;}
@@ -891,7 +892,7 @@ input[type=range]::-webkit-slider-thumb{
 <script>
 "use strict";
 
-const APP_VER="0.185";
+const APP_VER="0.186";
 /* ═══════════════ owl web — one file, no build step ═══════════════
    reads/writes the same /api/state as the phone widget + old web app */
 
