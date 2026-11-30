@@ -892,7 +892,7 @@ input[type=range]::-webkit-slider-thumb{
 <script>
 "use strict";
 
-const APP_VER="0.190";
+const APP_VER="0.191";
 /* ═══════════════ owl web — one file, no build step ═══════════════
    reads/writes the same /api/state as the phone widget + old web app */
 
@@ -984,6 +984,7 @@ function go(v,fromPop){
   el.classList.add("on");
   el.style.animation="none";el.offsetHeight;el.style.animation="";
   cur=v;
+  if(v==="defwall")requestAnimationFrame(()=>renderDefWall());
   const f=$("flash");f.classList.add("lit");
   requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.remove("lit")));
   window.scrollTo(0,0);
@@ -1241,12 +1242,16 @@ function renderDefWall(){
   $("defCount").textContent=list.length+" terms";
   if(!list.length){area.innerHTML='<div style="opacity:.5;text-align:center;margin-top:40px;">empty — tap + add to pin your first definition</div>';return;}
   // deterministic scatter from id hash (stable across renders)
-  const W=area.clientWidth||window.innerWidth-36, H=area.clientHeight||window.innerHeight-140;
+  const W=area.clientWidth||window.innerWidth-24, H=area.clientHeight||window.innerHeight-120;
   area.innerHTML=list.map((d,i)=>{
     const h=[...d.id].reduce((a,c)=>a+c.charCodeAt(0),0);
-    const x=6+(h%Math.max(1,W-190)), y=8+((h>>3)%Math.max(1,H-120));
+    // lattice: max 2 cols on narrow screens, 3 on wide — evenly spread + jitter, no overlap
+    const cols=W<480?2:3;
+    const rows=Math.ceil(list.length/cols);
+    const cw=W/cols, ch=H/rows;
+    const x=Math.min(W-180,Math.max(4,i%cols*cw+(h%40)+4));
+    const y=Math.min(H-110,Math.max(4,Math.floor(i/cols)*ch+((h>>3)%30)+4));
     const rot=((h>>5)%9-4);
-    const hue=(h%6);
     return `<div class="defCard" data-id="${d.id}" style="left:${x}px;top:${y}px;--rot:${rot}deg;transform:rotate(${rot}deg);">
       <span class="defDel" data-del="${d.id}">✕</span>
       <div class="defTerm">${esc(d.term)}</div>
