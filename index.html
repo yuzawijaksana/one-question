@@ -348,18 +348,18 @@ img{display:block;}
 .add-bottom:active{color:var(--fg);}
 .view.on .add-bottom{display:block;}
 /* ── definition wall (remember-wall visual) ── */
-#v-defwall{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;flex-direction:column;padding:18px;overflow:hidden;}
+#v-defwall{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;flex-direction:column;padding:12px;overflow:hidden;}
 #v-defwall.on{display:flex;}
 #v-defwall .back-bottom,#v-defwall #defAdd{display:inline-flex;flex-direction:row;align-items:center;gap:7px;flex-shrink:0;white-space:nowrap;}
 #v-defwall .top{flex-wrap:nowrap;overflow:visible;}
 #v-defwall .tt{min-width:0;overflow:hidden;}
 #v-defwall .t-title{font-size:clamp(20px,6vw,42px);word-break:break-word;}
 #defWallArea{position:relative;flex:1;overflow:hidden;}
-.defCard{position:absolute;min-width:130px;max-width:210px;background:color-mix(in srgb,var(--accent) 12%,var(--bg));border:1px solid var(--line);padding:14px 15px 12px;cursor:pointer;user-select:none;transition:transform .18s,box-shadow .18s;box-shadow:2px 4px 10px rgba(0,0,0,.18);}
+.defCard{position:absolute;min-width:96px;max-width:170px;background:color-mix(in srgb,var(--accent) 12%,var(--bg));border:1px solid var(--line);padding:10px 11px 9px;cursor:pointer;user-select:none;transition:transform .18s,box-shadow .18s;box-shadow:2px 4px 10px rgba(0,0,0,.18);}
 .defCard:hover{transform:scale(1.06) rotate(var(--rot)) !important;z-index:5;}
-.defCard .defTerm{font-weight:700;font-size:15px;letter-spacing:.3px;}
+.defCard .defTerm{font-weight:700;font-size:13px;letter-spacing:.3px;}
 .defCard .defCat{font-size:10px;opacity:.55;margin-top:6px;text-transform:uppercase;letter-spacing:1px;}
-.defCard .defDesc{display:none;margin-top:10px;font-size:13px;font-weight:300;line-height:1.55;border-top:1px dashed var(--line);padding-top:9px;}
+.defCard .defDesc{display:none;margin-top:8px;font-size:11.5px;font-weight:300;line-height:1.5;border-top:1px dashed var(--line);padding-top:8px;}
 .defCard.open .defDesc{display:block;}
 .defCard.open{z-index:6;transform:scale(1.08) rotate(0deg) !important;box-shadow:4px 10px 24px rgba(0,0,0,.28);}
 .defCard .defDel{position:absolute;top:4px;right:6px;opacity:0;font-size:12px;cursor:pointer;}
@@ -668,7 +668,7 @@ input[type=range]::-webkit-slider-thumb{
 
   <!-- ═══════ REMEMBER (stickies) ═══════ -->
   <div id="defPin" title="definition wall">📖</div>
-<div id="v-defwall">
+<div class="view" id="v-defwall">
   <div class="top" style="justify-content:space-between;">
     <button class="back-bottom" data-go="menu"><span class="keycap">esc</span>back</button>
     <div class="tt"><div class="t-title">definition wall</div><div class="t-label" id="defCount"></div></div>
@@ -895,7 +895,7 @@ input[type=range]::-webkit-slider-thumb{
 <script>
 "use strict";
 
-const APP_VER="0.187";
+const APP_VER="0.189";
 /* ═══════════════ owl web — one file, no build step ═══════════════
    reads/writes the same /api/state as the phone widget + old web app */
 
@@ -1247,7 +1247,7 @@ function renderDefWall(){
   const W=area.clientWidth||window.innerWidth-36, H=area.clientHeight||window.innerHeight-140;
   area.innerHTML=list.map((d,i)=>{
     const h=[...d.id].reduce((a,c)=>a+c.charCodeAt(0),0);
-    const x=8+(h%Math.max(1,W-240)), y=10+((h>>3)%Math.max(1,H-150));
+    const x=6+(h%Math.max(1,W-190)), y=8+((h>>3)%Math.max(1,H-120));
     const rot=((h>>5)%9-4);
     const hue=(h%6);
     return `<div class="defCard" data-id="${d.id}" style="left:${x}px;top:${y}px;--rot:${rot}deg;transform:rotate(${rot}deg);">
